@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Amplify — শিক্ষার অগ্রগতি</title>
+<title>Amplify — Learning Progress</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet"/>
+<link rel="preconnect" href="" crossorigin/>
+<link href="" rel="stylesheet"/>
 <style>
 :root {
   --bg:#020B16; --bg-alt:#061726; --bg-card:#0A1F33;
@@ -16,8 +16,8 @@
   --radius:12px; --radius-sm:8px;
   --shadow:0 2px 20px rgba(0,183,255,0.08);
   --shadow-lg:0 8px 40px rgba(0,183,255,0.15);
-  --font-body:'Hind Siliguri',sans-serif;
-  --font-display:'Tiro Bangla',serif;
+  --font-body:sans-serif;
+  --font-display:sans-serif;
   --expert1-color:#C44DFF; --expert2-color:#00B7FF; --expert3-color:#E15CFF;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -460,7 +460,7 @@ body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse
 
 <div id="loading-overlay">
   <div class="loading-ring"></div>
-  <div class="loading-text" id="loading-text">ডেটা লোড হচ্ছে…</div>
+  <div class="loading-text" id="loading-text">Loading data…</div>
   <div class="loading-source" id="loading-source"></div>
 </div>
 
@@ -474,14 +474,14 @@ body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse
     <a href="javascript:history.back()" class="nav-brand">
       <div class="brand-dot"></div>Amplify
     </a>
-    <div class="nav-title">শিক্ষার অগ্রগতি</div>
+    <div class="nav-title">Learning Progress</div>
     <div class="nav-right">
       <div class="nav-badge">
         <div class="pulse-dot"></div>
         <span id="nav-streak">—</span>
       </div>
       <span id="data-source-badge" class="source-badge source-local" style="display:none;"></span>
-      <a href="javascript:history.back()" class="nav-back">← ফিরে যান</a>
+      <a href="javascript:history.back()" class="nav-back">← Go Back</a>
     </div>
   </nav>
 
@@ -490,8 +490,8 @@ body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse
     <!-- METRICS -->
     <section>
       <div class="section-header">
-        <div class="section-title">সারসংক্ষেপ</div>
-        <span class="section-action" onclick="loadAndRender()">↺ রিফ্রেশ</span>
+        <div class="section-title">Summary</div>
+        <span class="section-action" onclick="loadAndRender()">↺ Refresh</span>
       </div>
       <div class="metrics-row" id="metrics-row"></div>
     </section>
@@ -546,11 +546,11 @@ body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse
         </div>
 
         <div class="brain-legend" id="brain-legend">
-          <div class="legend-item"><div class="legend-dot" style="background:#C44DFF;box-shadow:0 0 6px #C44DFF55;"></div>মনোযোগ</div>
-          <div class="legend-item"><div class="legend-dot" style="background:#00B7FF;box-shadow:0 0 6px #00B7FF55;"></div>বিষয় জ্ঞান</div>
-          <div class="legend-item"><div class="legend-dot" style="background:#00e5b0;box-shadow:0 0 6px #00e5b055;"></div>দক্ষতা</div>
-          <div class="legend-item"><div class="legend-dot" style="background:#f59e0b;box-shadow:0 0 6px #f59e0b55;"></div>পর্যালোচনা</div>
-          <div class="legend-item"><div class="legend-dot" style="background:#f87171;box-shadow:0 0 6px #f8717155;"></div>দুর্বল</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#C44DFF;box-shadow:0 0 6px #C44DFF55;"></div>Attention</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#00B7FF;box-shadow:0 0 6px #00B7FF55;"></div>Subject Knowledge</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#00e5b0;box-shadow:0 0 6px #00e5b055;"></div>Skill</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#f59e0b;box-shadow:0 0 6px #f59e0b55;"></div>Review</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#f87171;box-shadow:0 0 6px #f8717155;"></div>Weak</div>
         </div>
       </div>
 
@@ -559,7 +559,7 @@ body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse
 
         <div class="panel">
           <div class="panel-header">
-            <div class="panel-title"><span class="panel-title-icon">🧠</span>ধারণা দখল</div>
+            <div class="panel-title"><span class="panel-title-icon">🧠</span>Concept Mastery</div>
             <span class="panel-count" id="concept-count">—</span>
           </div>
           <div class="panel-body" id="concept-body">
@@ -571,7 +571,7 @@ body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse
 
         <div class="panel">
           <div class="panel-header">
-            <div class="panel-title"><span class="panel-title-icon">📅</span>পর্যালোচনার সময়সূচি</div>
+            <div class="panel-title"><span class="panel-title-icon">📅</span>Review Schedule</div>
             <span class="panel-count" id="review-count">—</span>
           </div>
           <div class="panel-body" id="review-body">
@@ -582,7 +582,7 @@ body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse
 
         <div class="panel">
           <div class="panel-header">
-            <div class="panel-title"><span class="panel-title-icon">🎯</span>দক্ষতার স্তর</div>
+            <div class="panel-title"><span class="panel-title-icon">🎯</span>Skill Level</div>
           </div>
           <div class="panel-body" id="skill-body">
             <div class="skeleton skeleton-line"></div>
@@ -596,31 +596,31 @@ body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse
     <div class="three-col">
       <div class="panel">
         <div class="panel-header">
-          <div class="panel-title"><span class="panel-title-icon">🕸️</span>শীর্ষ বিষয়সমূহ</div>
+          <div class="panel-title"><span class="panel-title-icon">🕸️</span>Top Topics</div>
           <span class="panel-count" id="topic-count">—</span>
         </div>
         <div class="panel-body" id="topic-body"><div class="skeleton skeleton-line"></div></div>
       </div>
       <div class="panel">
         <div class="panel-header">
-          <div class="panel-title"><span class="panel-title-icon">📆</span>পড়ার কার্যকলাপ</div>
+          <div class="panel-title"><span class="panel-title-icon">📆</span>Study Activity</div>
         </div>
         <div class="panel-body">
           <div class="heatmap-grid" id="heatmap-grid"></div>
           <div class="heat-legend">
-            <span>কম</span>
+            <span>Low</span>
             <div class="heat-legend-cell heat-0"></div><div class="heat-legend-cell heat-1"></div><div class="heat-legend-cell heat-2"></div><div class="heat-legend-cell heat-3"></div>
-            <span>বেশি</span>
+            <span>High</span>
           </div>
           <div style="margin-top:14px;">
-            <div class="section-title" style="margin-bottom:8px;">ধারাবাহিক দিন</div>
+            <div class="section-title" style="margin-bottom:8px;">Study Streak</div>
             <div class="streak-dots" id="streak-dots"></div>
           </div>
         </div>
       </div>
       <div class="panel">
         <div class="panel-header">
-          <div class="panel-title"><span class="panel-title-icon">🔗</span>একাধিক নথিতে ধারণা</div>
+          <div class="panel-title"><span class="panel-title-icon">🔗</span>Concepts Across Documents</div>
         </div>
         <div class="panel-body" id="cross-body"><div class="skeleton skeleton-line"></div></div>
       </div>
@@ -629,7 +629,7 @@ body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse
     <!-- ATTENTION -->
     <div class="panel" id="attention-panel">
       <div class="panel-header">
-        <div class="panel-title"><span class="panel-title-icon">👁️</span>মনোযোগ বিশ্লেষণ</div>
+        <div class="panel-title"><span class="panel-title-icon">👁️</span>Attention Analysis</div>
         <span class="panel-count" id="att-session-count">—</span>
       </div>
       <div class="panel-body" id="attention-body">
@@ -641,7 +641,7 @@ body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse
     <!-- DOCUMENTS -->
     <div class="panel">
       <div class="panel-header">
-        <div class="panel-title"><span class="panel-title-icon">📚</span>পড়া নথিসমূহ</div>
+        <div class="panel-title"><span class="panel-title-icon">📚</span>Read Documents</div>
         <span class="panel-count" id="doc-count">—</span>
       </div>
       <div class="panel-body" id="doc-body"><div class="skeleton skeleton-line"></div></div>
@@ -793,7 +793,7 @@ function computeNextReview(score, attempts, hintCount, lastReviewedAt) {
   const baseTime = Number.isFinite(parsedReviewTime) ? parsedReviewTime : Date.now();
   return baseTime + intervalDays * 86400000;
 }
-function reviewDueLabel(ts){const diff=ts-Date.now();const days=Math.floor(diff/86400000);if(diff<=0)return{label:'মেয়াদ উত্তীর্ণ',cls:'due-overdue'};if(days===0)return{label:'আজ',cls:'due-today'};if(days===1)return{label:'আগামীকাল',cls:'due-tomorrow'};return{label:`${days} দিনে`,cls:'due-later'};}
+function reviewDueLabel(ts){const diff=ts-Date.now();const days=Math.floor(diff/86400000);if(diff<=0)return{label:'Overdue',cls:'due-overdue'};if(days===0)return{label:'Today',cls:'due-today'};if(days===1)return{label:'Tomorrow',cls:'due-tomorrow'};return{label:`${days} days`,cls:'due-later'};}
 
 // ═══════════════════════════════════════════════════════════
 // ACTIVITY / STREAK
@@ -814,7 +814,7 @@ function computeStreak(activity) {
 // ═══════════════════════════════════════════════════════════
 function buildCrossDocFromTopics(topics,docs){const docMap={};topics.forEach(t=>{const ids=t.docIds||[t.docId];ids.filter(Boolean).forEach(id=>{if(!docMap[t.id])docMap[t.id]=new Set();docMap[t.id].add(id);});});const docNames={};docs.forEach(d=>{if(d.docId)docNames[d.docId]=d.filename||d.docId;});return Object.entries(docMap).filter(([,s])=>s.size>1).map(([concept,docIds])=>({concept,docs:[...docIds].map(id=>docNames[id]||id)})).sort((a,b)=>b.docs.length-a.docs.length).slice(0,8);}
 function buildCrossDocFromLinks(links,docs){const docNames={};docs.forEach(d=>{if(d.docId)docNames[d.docId]=d.filename||d.docId;});return links.map(({a,allDocIds,docA,docB})=>{const docIds=allDocIds||[docA,docB].filter(Boolean);return{concept:a,docs:[...new Set(docIds)].map(id=>docNames[id]||id)};}).slice(0,8);}
-function computeSkills(concepts,topicCount,msgCount){if(!concepts.length)return[];const total=concepts.length;const strong=concepts.filter(c=>c.score>=0.7).length;const weak=concepts.filter(c=>c.score<0.4).length;const hintAvg=concepts.reduce((s,c)=>s+(c.hintCount||0),0)/total;const attemptAvg=concepts.reduce((s,c)=>s+(c.attempts||0),0)/total;const avgScore=concepts.reduce((s,c)=>s+c.score,0)/total;return[{label:'ধারণা বোঝার দক্ষতা',pips:Math.round((strong/total)*5),max:5},{label:'স্বাধীন চিন্তাভাবনা',pips:hintAvg<1?4:hintAvg<2?3:2,max:5},{label:'নিয়মিত অনুশীলন',pips:Math.min(5,Math.round(attemptAvg)),max:5},{label:'দুর্বল অধ্যায় মেরামত',pips:weak===0?5:weak<=1?4:weak<=2?3:2,max:5},{label:'সামগ্রিক দক্ষতা',pips:Math.round(avgScore*5),max:5}];}
+function computeSkills(concepts,topicCount,msgCount){if(!concepts.length)return[];const total=concepts.length;const strong=concepts.filter(c=>c.score>=0.7).length;const weak=concepts.filter(c=>c.score<0.4).length;const hintAvg=concepts.reduce((s,c)=>s+(c.hintCount||0),0)/total;const attemptAvg=concepts.reduce((s,c)=>s+(c.attempts||0),0)/total;const avgScore=concepts.reduce((s,c)=>s+c.score,0)/total;return[{label:'Concept Understanding',pips:Math.round((strong/total)*5),max:5},{label:'Independent Thinking',pips:hintAvg<1?4:hintAvg<2?3:2,max:5},{label:'Regular Practice',pips:Math.min(5,Math.round(attemptAvg)),max:5},{label:'Weak Area Repair',pips:weak===0?5:weak<=1?4:weak<=2?3:2,max:5},{label:'Overall Skill',pips:Math.round(avgScore*5),max:5}];}
 
 // ═══════════════════════════════════════════════════════════
 // RENDER HELPERS (unchanged from original)
@@ -829,23 +829,23 @@ function renderMetrics(docs, messages, activity, events) {
     .filter((event) => event.type === 'page_view' && event.page !== 'dashboard')
     .map((event) => event.page)).size;
   const data = [
-    { icon: '📆', label: 'সক্রিয় দিন', value: activeDays, sub: 'গত ৩০ দিনে', cls: 'c-purple' },
-    { icon: '⏱️', label: 'পড়ার সময়', value: `${minutes} মিনিট`, sub: 'সংরক্ষিত সক্রিয় সময়', cls: 'c-amber' },
-    { icon: '💬', label: 'টিউটর বার্তা', value: messages.length, sub: 'সংরক্ষিত কথোপকথন', cls: 'c-blue' },
-    { icon: '🧰', label: 'ব্যবহৃত টুল', value: toolsUsed, sub: `${docs.length}টি PDF নথি`, cls: 'c-teal' },
+    { icon: '📆', label: 'Active Days', value: activeDays, sub: 'Last 30 days', cls: 'c-purple' },
+    { icon: '⏱️', label: 'Study Time', value: `${minutes} minutes`, sub: 'Saved active study time', cls: 'c-amber' },
+    { icon: '💬', label: 'Chat Messages', value: messages.length, sub: 'Saved conversations', cls: 'c-blue' },
+    { icon: '🧰', label: 'Tools Used', value: toolsUsed, sub: `${docs.length} PDF documents`, cls: 'c-teal' },
   ];
   document.getElementById('metrics-row').innerHTML = data.map((metric) =>
     `<div class="metric-card ${metric.cls}"><div class="metric-icon">${metric.icon}</div><div class="metric-label">${metric.label}</div><div class="metric-value">${metric.value}</div><div class="metric-sub">${metric.sub}</div></div>`
   ).join('');
 }
-function renderConcepts(concepts){document.getElementById('concept-count').textContent=concepts.length||'—';if(!concepts.length){document.getElementById('concept-body').innerHTML=`<div class="empty-state">এখনো কুইজ দেওয়া হয়নি।<br/>প্রথম কুইজের পরে এখানে ধারণাগুলো দেখাবে।</div>`;return;}document.getElementById('concept-body').innerHTML=concepts.slice(0,8).map((c,i)=>{const pct=Math.round((c.score||0)*100);const barCls=pct>=70?'bar-strong':pct>=40?'bar-medium':'bar-weak';const pctCls=pct>=70?'pct-strong':pct>=40?'pct-medium':'pct-weak';const weakB=pct<40?`<span class="badge badge-weak">দুর্বল</span>`:'';const nr=computeNextReview(c.score,c.attempts,c.hintCount,c.lastReviewedAt);const dueB=pct>=40&&nr<=Date.now()+86400000?`<span class="badge badge-due">review</span>`:'';return`<div class="concept-row" style="animation-delay:${i*0.05}s"><div class="concept-name">${c.concept}${weakB}${dueB}</div><div class="bar-track"><div class="bar-fill ${barCls}" style="width:0" data-w="${pct}%"></div></div><div class="bar-pct ${pctCls}">${pct}%</div></div>`;}).join('');setTimeout(()=>{document.querySelectorAll('.bar-fill[data-w]').forEach(el=>{el.style.transition='width 1.2s cubic-bezier(0.16,1,0.3,1)';el.style.width=el.dataset.w;});},120);}
-function renderReview(concepts){const due=concepts.map(c=>({...c,nextReview:computeNextReview(c.score,c.attempts,c.hintCount,c.lastReviewedAt)})).filter(c=>c.nextReview<=Date.now()+2*86400000).slice(0,4);document.getElementById('review-count').textContent=due.length||'—';if(!due.length){document.getElementById('review-body').innerHTML=`<div class="empty-state">🎉 আজকের জন্য কোনো পর্যালোচনা নেই!</div>`;return;}document.getElementById('review-body').innerHTML=due.map((c,i)=>{const{label,cls}=reviewDueLabel(c.nextReview);const pct=Math.round((c.score||0)*100);return`<div class="review-row" style="animation-delay:${i*0.06}s"><div class="review-left"><div class="review-concept">${c.concept}</div><div class="review-sub"><span>${pct}% দখল</span><span class="review-sub-dot"></span><span>${c.hintCount||0} ইঙ্গিত</span></div></div><span class="due-tag ${cls}">${label}</span></div>`;}).join('')+`<button class="review-start-btn" onclick="startReview()">▶ আজকের পর্যালোচনা শুরু করুন</button>`;}
-function renderTopics(topics){document.getElementById('topic-count').textContent=topics.length||'—';if(!topics.length){document.getElementById('topic-body').innerHTML=`<div class="empty-state">গ্রাফ ডেটা পাওয়া যায়নি।</div>`;return;}const maxFreq=Math.max(...topics.map(t=>t.freq||1),1);document.getElementById('topic-body').innerHTML=topics.slice(0,10).map((t,i)=>{const pct=Math.round(((t.freq||1)/maxFreq)*100);const pages=Array.isArray(t.pages)?[...new Set(t.pages)].slice(0,3):[];const pagesLabel=pages.length?`পৃষ্ঠা ${pages.join(', ')}`:'';return`<div class="topic-row" style="animation-delay:${i*0.05}s"><div class="topic-name">${t.id}</div>${pagesLabel?`<span class="topic-pages">${pagesLabel}</span>`:''}<div class="topic-freq-bar"><div class="topic-freq-fill" style="width:${pct}%"></div></div><div class="topic-freq-num">${t.freq||1}</div></div>`;}).join('');}
-function renderHeatmap(activity){document.getElementById('heatmap-grid').innerHTML=activity.map(day=>{const lvl=day.count===0?0:day.count===1?1:day.count<=3?2:3;const lbl=day.date.toLocaleDateString('bn-BD',{day:'numeric',month:'short'});return`<div class="heat-cell heat-${lvl}"><div class="tooltip">${lbl}: ${day.count}টি</div></div>`;}).join('');const last7=activity.slice(-7);document.getElementById('streak-dots').innerHTML=last7.map(d=>`<div class="streak-dot ${d.count>0?'streak-on':'streak-off'}"></div>`).join('');}
-function renderCrossDoc(cross){if(!cross.length){document.getElementById('cross-body').innerHTML=`<div class="empty-state">একাধিক নথি পড়লে এখানে ধারণার মিল দেখাবে।</div>`;return;}document.getElementById('cross-body').innerHTML=cross.map((c,i)=>`<div class="cross-row" style="animation-delay:${i*0.05}s"><div class="cross-concept">${c.concept}</div><div class="cross-docs">${c.docs.slice(0,2).map(d=>`<span class="cross-doc-chip">${d}</span>`).join('')}${c.docs.length>2?`<span class="badge badge-cross">+${c.docs.length-2}</span>`:''}</div></div>`).join('');}
-function renderSkills(skills){if(!skills.length){document.getElementById('skill-body').innerHTML=`<div class="empty-state">দক্ষতার ডেটা তৈরি হচ্ছে…</div>`;return;}document.getElementById('skill-body').innerHTML=skills.map(s=>{const pips=Array.from({length:s.max},(_,i)=>{const filled=i<s.pips;const cls=filled?(s.pips>=4?'filled strong':s.pips>=3?'filled medium':'filled'):'';return`<div class="skill-pip ${cls}"></div>`;}).join('');return`<div class="skill-row"><div class="skill-label">${s.label}</div><div class="skill-level">${pips}</div></div>`;}).join('');}
-function renderAttention(sessions){const body=document.getElementById('attention-body');const countEl=document.getElementById('att-session-count');if(sessions===null){body.innerHTML=`<div class="att-disabled">👁️ মনোযোগ ট্র্যাকার এই সেশনে চালু করা হয়নি।<br/><span style="font-size:0.72rem;opacity:0.6;">মূল অ্যাপে ক্যামেরা বোতামটি চালু করলে এখানে তথ্য দেখাবে।</span></div>`;countEl.textContent='—';return;}if(!sessions.length){body.innerHTML=`<div class="att-disabled">এখনো কোনো মনোযোগ ডেটা সংরক্ষিত নেই।</div>`;countEl.textContent='0';return;}countEl.textContent=sessions.length+'টি সেশন';const latest=sessions[0];const total=Math.max(latest.total||1,1);const focPct=Math.round((latest.focused/total)*100),conPct=Math.round((latest.confused/total)*100),disPct=Math.round((latest.distracted/total)*100),nfPct=Math.round((latest.noFace/total)*100);const mins=Math.floor((latest.duration||0)/60),secs=(latest.duration||0)%60;const durationLabel=mins>0?`${mins}মি ${secs}সে`:`${secs}সে`;const liveTag=latest.live?' <span style="font-size:0.65rem;color:#00e5b0;font-weight:700;">● লাইভ</span>':'';const focusScore=focPct>=70?'att-focus-high':focPct>=45?'att-focus-mid':'att-focus-low';const focusLabel=focPct>=70?'উচ্চ মনোযোগ':focPct>=45?'মাঝারি':'কম মনোযোগ';body.innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;"><div style="font-size:0.75rem;color:var(--text-muted);">সর্বশেষ সেশন${liveTag}</div><span class="att-focus-pill ${focusScore}">${focusLabel}</span></div><div class="attention-grid"><div class="att-card"><div class="att-emoji">🎯</div><div class="att-val" style="color:#4ade80">${focPct}%</div><div class="att-label">মনোযোগী</div></div><div class="att-card"><div class="att-emoji">🤔</div><div class="att-val" style="color:#fbbf24">${conPct}%</div><div class="att-label">বিভ্রান্ত</div></div><div class="att-card"><div class="att-emoji">👀</div><div class="att-val" style="color:#f87171">${disPct}%</div><div class="att-label">অমনোযোগী</div></div><div class="att-card"><div class="att-emoji">⏱️</div><div class="att-val" style="color:var(--accent)">${durationLabel}</div><div class="att-label">সময়কাল</div></div></div><div class="att-bar-wrap"><div class="att-bar-label"><span>🎯 মনোযোগী</span><span>${latest.focused} ফ্রেম</span></div><div class="att-bar-track"><div class="att-bar-fill att-focused" style="width:0" data-w="${focPct}%"></div></div></div><div class="att-bar-wrap"><div class="att-bar-label"><span>🤔 বিভ্রান্ত</span><span>${latest.confused} ফ্রেম</span></div><div class="att-bar-track"><div class="att-bar-fill att-confused" style="width:0" data-w="${conPct}%"></div></div></div><div class="att-bar-wrap"><div class="att-bar-label"><span>👀 অমনোযোগী</span><span>${latest.distracted} ফ্রেম</span></div><div class="att-bar-track"><div class="att-bar-fill att-distracted" style="width:0" data-w="${disPct}%"></div></div></div>`;setTimeout(()=>{document.querySelectorAll('.att-bar-fill[data-w]').forEach(el=>{el.style.width=el.dataset.w;});},150);}
-function renderDocs(docs,concepts){document.getElementById('doc-count').textContent=docs.length||'—';if(!docs.length){document.getElementById('doc-body').innerHTML=`<div class="empty-state">এখনো কোনো নথি সংরক্ষিত নেই।</div>`;return;}document.getElementById('doc-body').innerHTML=docs.slice(0,10).map((doc,idx)=>{let score=null;if(doc.conceptMastery){const vals=Object.values(doc.conceptMastery).map(m=>m.score||0);if(vals.length)score=Math.round(vals.reduce((a,b)=>a+b,0)/vals.length*100);}else{const docConcepts=concepts.filter(c=>c.docId===doc.docId);if(docConcepts.length)score=Math.round(docConcepts.reduce((s,c)=>s+c.score,0)/docConcepts.length*100);}const scoreColor=score===null?'#A7B3C2':score>=70?'#00e5b0':score>=45?'#fcd34d':'#f87171';const circ=2*Math.PI*16;const dash=score!==null?circ-(score/100)*circ:circ;const dateStr=doc.date?new Date(doc.date).toLocaleDateString('bn-BD',{day:'numeric',month:'short'}):'';const chunks=doc.chunkCount||doc.chunk_count||0;const pages=doc.pages||0;return`<div class="doc-row" onclick="openDoc('${doc.docId}')" style="animation-delay:${idx*0.06}s"><div class="doc-icon">📄</div><div class="doc-info"><div class="doc-name">${doc.filename||'অজানা নথি'}</div><div class="doc-meta"><span>${chunks} অংশ</span><span>·</span><span>${pages} পৃষ্ঠা</span>${dateStr?`<span>·</span><span>${dateStr}</span>`:''}</div></div><div class="doc-score-ring"><svg width="42" height="42" viewBox="0 0 42 42"><circle class="ring-bg" cx="21" cy="21" r="16"/><circle class="ring-val" cx="21" cy="21" r="16" stroke="${scoreColor}" stroke-dasharray="${circ}" stroke-dashoffset="${dash}"/></svg><div class="ring-label" style="color:${scoreColor};">${score!==null?score+'%':'—'}</div></div></div>`;}).join('');}
+function renderConcepts(concepts){document.getElementById('concept-count').textContent=concepts.length||'—';if(!concepts.length){document.getElementById('concept-body').innerHTML=`<div class="empty-state">No quizzes have been taken yet.<br/>Concepts will appear here after the first quiz.</div>`;return;}document.getElementById('concept-body').innerHTML=concepts.slice(0,8).map((c,i)=>{const pct=Math.round((c.score||0)*100);const barCls=pct>=70?'bar-strong':pct>=40?'bar-medium':'bar-weak';const pctCls=pct>=70?'pct-strong':pct>=40?'pct-medium':'pct-weak';const weakB=pct<40?`<span class="badge badge-weak">Weak</span>`:'';const nr=computeNextReview(c.score,c.attempts,c.hintCount,c.lastReviewedAt);const dueB=pct>=40&&nr<=Date.now()+86400000?`<span class="badge badge-due">review</span>`:'';return`<div class="concept-row" style="animation-delay:${i*0.05}s"><div class="concept-name">${c.concept}${weakB}${dueB}</div><div class="bar-track"><div class="bar-fill ${barCls}" style="width:0" data-w="${pct}%"></div></div><div class="bar-pct ${pctCls}">${pct}%</div></div>`;}).join('');setTimeout(()=>{document.querySelectorAll('.bar-fill[data-w]').forEach(el=>{el.style.transition='width 1.2s cubic-bezier(0.16,1,0.3,1)';el.style.width=el.dataset.w;});},120);}
+function renderReview(concepts){const due=concepts.map(c=>({...c,nextReview:computeNextReview(c.score,c.attempts,c.hintCount,c.lastReviewedAt)})).filter(c=>c.nextReview<=Date.now()+2*86400000).slice(0,4);document.getElementById('review-count').textContent=due.length||'—';if(!due.length){document.getElementById('review-body').innerHTML=`<div class="empty-state">🎉 No reviews due today!</div>`;return;}document.getElementById('review-body').innerHTML=due.map((c,i)=>{const{label,cls}=reviewDueLabel(c.nextReview);const pct=Math.round((c.score||0)*100);return`<div class="review-row" style="animation-delay:${i*0.06}s"><div class="review-left"><div class="review-concept">${c.concept}</div><div class="review-sub"><span>${pct}% Mastery</span><span class="review-sub-dot"></span><span>${c.hintCount||0} Hint</span></div></div><span class="due-tag ${cls}">${label}</span></div>`;}).join('')+`<button class="review-start-btn" onclick="startReview()">▶ Start Today's Review</button>`;}
+function renderTopics(topics){document.getElementById('topic-count').textContent=topics.length||'—';if(!topics.length){document.getElementById('topic-body').innerHTML=`<div class="empty-state">No graph data found.</div>`;return;}const maxFreq=Math.max(...topics.map(t=>t.freq||1),1);document.getElementById('topic-body').innerHTML=topics.slice(0,10).map((t,i)=>{const pct=Math.round(((t.freq||1)/maxFreq)*100);const pages=Array.isArray(t.pages)?[...new Set(t.pages)].slice(0,3):[];const pagesLabel=pages.length?`Page ${pages.join(', ')}`:'';return`<div class="topic-row" style="animation-delay:${i*0.05}s"><div class="topic-name">${t.id}</div>${pagesLabel?`<span class="topic-pages">${pagesLabel}</span>`:''}<div class="topic-freq-bar"><div class="topic-freq-fill" style="width:${pct}%"></div></div><div class="topic-freq-num">${t.freq||1}</div></div>`;}).join('');}
+function renderHeatmap(activity){document.getElementById('heatmap-grid').innerHTML=activity.map(day=>{const lvl=day.count===0?0:day.count===1?1:day.count<=3?2:3;const lbl=day.date.toLocaleDateString('en-US',{day:'numeric',month:'short'});return`<div class="heat-cell heat-${lvl}"><div class="tooltip">${lbl}: ${day.count}</div></div>`;}).join('');const last7=activity.slice(-7);document.getElementById('streak-dots').innerHTML=last7.map(d=>`<div class="streak-dot ${d.count>0?'streak-on':'streak-off'}"></div>`).join('');}
+function renderCrossDoc(cross){if(!cross.length){document.getElementById('cross-body').innerHTML=`<div class="empty-state">Concept matches will appear after reading multiple documents.</div>`;return;}document.getElementById('cross-body').innerHTML=cross.map((c,i)=>`<div class="cross-row" style="animation-delay:${i*0.05}s"><div class="cross-concept">${c.concept}</div><div class="cross-docs">${c.docs.slice(0,2).map(d=>`<span class="cross-doc-chip">${d}</span>`).join('')}${c.docs.length>2?`<span class="badge badge-cross">+${c.docs.length-2}</span>`:''}</div></div>`).join('');}
+function renderSkills(skills){if(!skills.length){document.getElementById('skill-body').innerHTML=`<div class="empty-state">Building skill data…</div>`;return;}document.getElementById('skill-body').innerHTML=skills.map(s=>{const pips=Array.from({length:s.max},(_,i)=>{const filled=i<s.pips;const cls=filled?(s.pips>=4?'filled strong':s.pips>=3?'filled medium':'filled'):'';return`<div class="skill-pip ${cls}"></div>`;}).join('');return`<div class="skill-row"><div class="skill-label">${s.label}</div><div class="skill-level">${pips}</div></div>`;}).join('');}
+function renderAttention(sessions){const body=document.getElementById('attention-body');const countEl=document.getElementById('att-session-count');if(sessions===null){body.innerHTML=`<div class="att-disabled">👁️ The attention tracker was not enabled for this session.<br/><span style="font-size:0.72rem;opacity:0.6;">Enable the camera in the main app to show data here.</span></div>`;countEl.textContent='—';return;}if(!sessions.length){body.innerHTML=`<div class="att-disabled">No attention data has been saved yet.</div>`;countEl.textContent='0';return;}countEl.textContent=sessions.length+' Session';const latest=sessions[0];const total=Math.max(latest.total||1,1);const focPct=Math.round((latest.focused/total)*100),conPct=Math.round((latest.confused/total)*100),disPct=Math.round((latest.distracted/total)*100),nfPct=Math.round((latest.noFace/total)*100);const mins=Math.floor((latest.duration||0)/60),secs=(latest.duration||0)%60;const durationLabel=mins>0?`${mins}m ${secs}s`:`${secs}s`;const liveTag=latest.live?' <span style="font-size:0.65rem;color:#00e5b0;font-weight:700;">● Live</span>':'';const focusScore=focPct>=70?'att-focus-high':focPct>=45?'att-focus-mid':'att-focus-low';const focusLabel=focPct>=70?'High Attention':focPct>=45?'Medium':'Low Attention';body.innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;"><div style="font-size:0.75rem;color:var(--text-muted);">Latest Session${liveTag}</div><span class="att-focus-pill ${focusScore}">${focusLabel}</span></div><div class="attention-grid"><div class="att-card"><div class="att-emoji">🎯</div><div class="att-val" style="color:#4ade80">${focPct}%</div><div class="att-label">Focused</div></div><div class="att-card"><div class="att-emoji">🤔</div><div class="att-val" style="color:#fbbf24">${conPct}%</div><div class="att-label">Confused</div></div><div class="att-card"><div class="att-emoji">👀</div><div class="att-val" style="color:#f87171">${disPct}%</div><div class="att-label">Distracted</div></div><div class="att-card"><div class="att-emoji">⏱️</div><div class="att-val" style="color:var(--accent)">${durationLabel}</div><div class="att-label">Duration</div></div></div><div class="att-bar-wrap"><div class="att-bar-label"><span>🎯 Focused</span><span>${latest.focused} frames</span></div><div class="att-bar-track"><div class="att-bar-fill att-focused" style="width:0" data-w="${focPct}%"></div></div></div><div class="att-bar-wrap"><div class="att-bar-label"><span>🤔 Confused</span><span>${latest.confused} frames</span></div><div class="att-bar-track"><div class="att-bar-fill att-confused" style="width:0" data-w="${conPct}%"></div></div></div><div class="att-bar-wrap"><div class="att-bar-label"><span>👀 Distracted</span><span>${latest.distracted} frames</span></div><div class="att-bar-track"><div class="att-bar-fill att-distracted" style="width:0" data-w="${disPct}%"></div></div></div>`;setTimeout(()=>{document.querySelectorAll('.att-bar-fill[data-w]').forEach(el=>{el.style.width=el.dataset.w;});},150);}
+function renderDocs(docs,concepts){document.getElementById('doc-count').textContent=docs.length||'—';if(!docs.length){document.getElementById('doc-body').innerHTML=`<div class="empty-state">No documents have been saved yet.</div>`;return;}document.getElementById('doc-body').innerHTML=docs.slice(0,10).map((doc,idx)=>{let score=null;if(doc.conceptMastery){const vals=Object.values(doc.conceptMastery).map(m=>m.score||0);if(vals.length)score=Math.round(vals.reduce((a,b)=>a+b,0)/vals.length*100);}else{const docConcepts=concepts.filter(c=>c.docId===doc.docId);if(docConcepts.length)score=Math.round(docConcepts.reduce((s,c)=>s+c.score,0)/docConcepts.length*100);}const scoreColor=score===null?'#A7B3C2':score>=70?'#00e5b0':score>=45?'#fcd34d':'#f87171';const circ=2*Math.PI*16;const dash=score!==null?circ-(score/100)*circ:circ;const dateStr=doc.date?new Date(doc.date).toLocaleDateString('en-US',{day:'numeric',month:'short'}):'';const chunks=doc.chunkCount||doc.chunk_count||0;const pages=doc.pages||0;return`<div class="doc-row" onclick="openDoc('${doc.docId}')" style="animation-delay:${idx*0.06}s"><div class="doc-icon">📄</div><div class="doc-info"><div class="doc-name">${doc.filename||'Unknown Document'}</div><div class="doc-meta"><span>${chunks} chunks</span><span>·</span><span>${pages} Page</span>${dateStr?`<span>·</span><span>${dateStr}</span>`:''}</div></div><div class="doc-score-ring"><svg width="42" height="42" viewBox="0 0 42 42"><circle class="ring-bg" cx="21" cy="21" r="16"/><circle class="ring-val" cx="21" cy="21" r="16" stroke="${scoreColor}" stroke-dasharray="${circ}" stroke-dashoffset="${dash}"/></svg><div class="ring-label" style="color:${scoreColor};">${score!==null?score+'%':'—'}</div></div></div>`;}).join('');}
 
 // ═══════════════════════════════════════════════════════════
 // ██████  HOLOGRAPHIC BRAIN RENDERER  ██████
@@ -856,7 +856,7 @@ const BRAIN_MODEL_PATH = '/models/brain_hologram.glb';
 const BRAIN_ZONES = [
   {
     id: 'prefrontal',
-    label: 'প্রিফ্রন্টাল কর্টেক্স',
+    label: 'Prefrontal Cortex',
     labelEn: 'Prefrontal Cortex',
     color: new THREE.Color('#C44DFF'),
     glowColor: '#C44DFF',
@@ -867,7 +867,7 @@ const BRAIN_ZONES = [
   },
   {
     id: 'temporal',
-    label: 'টেম্পোরাল লোব',
+    label: 'Temporal Lobe',
     labelEn: 'Temporal Lobe',
     color: new THREE.Color('#00B7FF'),
     glowColor: '#00B7FF',
@@ -877,7 +877,7 @@ const BRAIN_ZONES = [
   },
   {
     id: 'temporal_r',
-    label: 'টেম্পোরাল লোব (ডান)',
+    label: 'Temporal Lobe (Right)',
     labelEn: 'Temporal Lobe (R)',
     color: new THREE.Color('#38bdf8'),
     glowColor: '#38bdf8',
@@ -887,7 +887,7 @@ const BRAIN_ZONES = [
   },
   {
     id: 'parietal',
-    label: 'প্যারিয়েটাল লোব',
+    label: 'Parietal Lobe',
     labelEn: 'Parietal Lobe',
     color: new THREE.Color('#00e5b0'),
     glowColor: '#00e5b0',
@@ -897,7 +897,7 @@ const BRAIN_ZONES = [
   },
   {
     id: 'occipital',
-    label: 'অক্সিপিটাল লোব',
+    label: 'Occipital Lobe',
     labelEn: 'Occipital Lobe',
     color: new THREE.Color('#f59e0b'),
     glowColor: '#f59e0b',
@@ -907,7 +907,7 @@ const BRAIN_ZONES = [
   },
   {
     id: 'hippocampus',
-    label: 'হিপোক্যাম্পাস',
+    label: 'Hippocampus',
     labelEn: 'Hippocampus',
     color: new THREE.Color('#f87171'),
     glowColor: '#f87171',
@@ -1365,39 +1365,39 @@ class HoloBrainRenderer {
 
     if (zone.dataKey === 'attention' && data.attention) {
       const a = data.attention;
-      html += this._row('মনোযোগী', `${a.focPct}%`, zone.glowColor);
+      html += this._row('Focused', `${a.focPct}%`, zone.glowColor);
       html += this._miniBar(a.focPct, '#4ade80');
-      html += this._row('বিভ্রান্ত', `${a.conPct}%`, '#fbbf24');
-      html += this._row('সেশন', `${a.sessions}টি`, '#A7B3C2');
-      if (a.duration) html += this._row('সময়', `${Math.floor(a.duration/60)}মি`, '#A7B3C2');
+      html += this._row('Confused', `${a.conPct}%`, '#fbbf24');
+      html += this._row('Session', `${a.sessions}`, '#A7B3C2');
+      if (a.duration) html += this._row('Duration', `${Math.floor(a.duration/60)}m`, '#A7B3C2');
     } else if (zone.dataKey === 'topics' && data.topics) {
-      html += this._row('বিষয় পড়া', `${data.topics.count}টি`, zone.glowColor);
+      html += this._row('Topics Studied', `${data.topics.count}`, zone.glowColor);
       html += this._miniBar(Math.min(100, data.topics.count * 8), zone.glowColor);
       html += this._divider();
       if (data.topics.top.length) {
-        html += `<div style="font-size:0.68rem;color:var(--text-muted);margin-bottom:4px;">শীর্ষ বিষয়:</div>`;
+        html += `<div style="font-size:0.68rem;color:var(--text-muted);margin-bottom:4px;">Top Topic:</div>`;
         data.topics.top.slice(0,3).forEach(t => {
           html += `<div style="font-size:0.72rem;color:var(--text);padding:2px 0;">• ${t}</div>`;
         });
       }
     } else if (zone.dataKey === 'mastery' && data.mastery != null) {
-      html += this._row('গড় দখল', `${data.mastery}%`, zone.glowColor);
+      html += this._row('Average Mastery', `${data.mastery}%`, zone.glowColor);
       html += this._miniBar(data.mastery, zone.glowColor);
-      html += this._row('শক্তিশালী', `${data.strongCount}টি ধারণা`, '#00e5b0');
-      html += this._row('দুর্বল', `${data.weakCount}টি ধারণা`, '#f87171');
-      html += this._row('মোট ধারণা', `${data.totalConcepts}টি`, '#A7B3C2');
+      html += this._row('Strong', `${data.strongCount} concepts`, '#00e5b0');
+      html += this._row('Weak', `${data.weakCount} concepts`, '#f87171');
+      html += this._row('Total Concepts', `${data.totalConcepts}`, '#A7B3C2');
     } else if (zone.dataKey === 'streak' && data.streak != null) {
-      html += this._row('ধারাবাহিক দিন', `${data.streak} দিন`, zone.glowColor);
+      html += this._row('Study Streak', `${data.streak} days`, zone.glowColor);
       html += this._miniBar(Math.min(100, data.streak * 10), zone.glowColor);
-      html += this._row('মোট বার্তা', `${data.msgCount}`, '#A7B3C2');
-      html += this._row('সক্রিয় দিন', `${data.activeDays}`, '#A7B3C2');
+      html += this._row('Total Messages', `${data.msgCount}`, '#A7B3C2');
+      html += this._row('Active Days', `${data.activeDays}`, '#A7B3C2');
     } else if (zone.dataKey === 'memory' && data.memory != null) {
-      html += this._row('পর্যালোচনা বাকি', `${data.memory.dueToday}টি`, zone.glowColor);
+      html += this._row('Reviews Due', `${data.memory.dueToday}`, zone.glowColor);
       html += this._miniBar(Math.min(100, data.memory.dueToday * 10), '#f87171');
-      html += this._row('পরবর্তী', data.memory.nextLabel, '#A7B3C2');
-      html += this._row('মোট নথি', `${data.memory.docCount}`, '#A7B3C2');
+      html += this._row('Next', data.memory.nextLabel, '#A7B3C2');
+      html += this._row('Total Documents', `${data.memory.docCount}`, '#A7B3C2');
     } else {
-      html += `<div style="font-size:0.75rem;color:var(--text-muted);">ডেটা সংগ্রহ হচ্ছে…</div>`;
+      html += `<div style="font-size:0.75rem;color:var(--text-muted);">Collecting data…</div>`;
     }
 
     document.getElementById('bt-metrics-body').innerHTML = html;
@@ -1516,7 +1516,7 @@ function updateBrainData(concepts, topics, attentionSessions, streak, msgCount, 
     .sort((a,b)=>a.nr-b.nr)[0];
   const nextLabel = nextDue
     ? reviewDueLabel(nextDue.nr).label + ': ' + nextDue.concept
-    : 'পর্যালোচনা সম্পন্ন';
+    : 'Review complete';
 
   _brainData = {
     attention: attData,
@@ -1561,12 +1561,12 @@ function updateBrainData(concepts, topics, attentionSessions, streak, msgCount, 
 // MAIN LOAD
 // ═══════════════════════════════════════════════════════════
 async function loadAndRender() {
-  setLoading('আপনার শেখার তথ্য লোড হচ্ছে…', 'এই ডিভাইস');
+  setLoading('Loading your learning data…', 'This Device');
 
   const badge = document.getElementById('data-source-badge');
   badge.style.display = 'inline-flex';
   badge.className = 'source-badge source-local';
-  badge.textContent = 'এই ডিভাইস';
+  badge.textContent = 'This Device';
 
   try {
     const docs = fetchDocuments();
@@ -1596,7 +1596,7 @@ async function loadAndRender() {
     // Feed brain
     updateBrainData(concepts, topics, attentionSessions, streak, msgCount, activity, docs, dueToday);
 
-    document.getElementById('nav-streak').textContent = `${streak} দিন ধারা`;
+    document.getElementById('nav-streak').textContent = `${streak} day streak`;
 
     setTimeout(() => {
       const ov = document.getElementById('loading-overlay');
@@ -1606,7 +1606,7 @@ async function loadAndRender() {
 
   } catch(err) {
     console.error('[Dashboard]', err);
-    showToast('ডেটা লোড করতে সমস্যা হয়েছে: ' + err.message);
+    showToast('Unable to load data: ' + err.message);
     document.getElementById('loading-overlay').classList.add('done');
   }
 }
@@ -1617,7 +1617,7 @@ function openDoc(docId) {
 function startReview() {
   const weakest = fetchConceptMastery()[0];
   if (!weakest) {
-    showToast('পর্যালোচনার জন্য আগে একটি কুইজ সম্পন্ন করুন।');
+    showToast('Complete a quiz before starting review.');
     return;
   }
   const [subject, ...topicParts] = weakest.concept.split(' · ');
