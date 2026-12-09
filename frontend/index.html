@@ -10,6 +10,58 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2306060e'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='18' fill='%2300ff88'>A</text></svg>">
     <link rel="stylesheet" href="/src/style.css">
   <script src="/amplify-platform.js"></script>
+    <style>
+        .logo-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(120px, 180px));
+            gap: 28px 36px;
+            align-items: center;
+            justify-content: center;
+        }
+        .partner-logo {
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+        .partner-logo img {
+            max-height: 72px;
+            max-width: 180px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+        .applink-rating {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 32px;
+            color: #111111;
+            font-family: var(--font-body);
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .applink-rating .stars {
+            color: #f59e0b;
+            letter-spacing: 2px;
+        }
+        a.partner-logo {
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        a.partner-logo:hover {
+            transform: translateY(-3px);
+            opacity: 0.85;
+        }
+        @media (max-width: 768px) {
+            .logo-grid {
+                grid-template-columns: repeat(2, minmax(120px, 180px));
+                gap: 20px;
+            }
+        }
+    </style>
 </head>
 <body>
   <header class="header" id="header">
@@ -17,9 +69,6 @@
         <nav class="nav">
             <div class="nav-brand-wrap">
                 <a href="/index.html" class="logo">Amplify</a>
-                <a href="#buildathon" class="navbar-buildathon-logo" title="Built For Ostad Presents YUNet AIgnite Buildathon 2026">
-                    <img src="/images/AIgnite.png" alt="Ostad Presents YUNet AIgnite Buildathon 2026" />
-                </a>
             </div>
             <div class="nav-links" id="navLinksEn">
                 <a href="/career.html" class="nav-link">Career Engine</a>
@@ -100,13 +149,21 @@
 
     <!-- Built For Buildathon Section -->
     <section class="partners-section" id="buildathon">
-        <div class="container" style="text-align: center;">
-            <p class="partners-label" data-en="Built For Ostad Presents YUNet AIgnite Buildathon 2026" data-bn="Built For Ostad Presents YUNet AIgnite Buildathon 2026" style="justify-content: center; text-align: center; margin-bottom: 24px; font-size: 15px; letter-spacing: 0.14em; color: #111111; font-weight: 700; opacity: 1;">
-                Built For Ostad Presents YUNet AIgnite Buildathon 2026
-            </p>
-            <div style="display: flex; justify-content: center; align-items: center; padding: 12px 0;">
-                <img src="/images/AIgnite.png" alt="Built For Ostad Presents YUNet AIgnite Buildathon 2026" style="max-height: 110px; width: auto; max-width: 90%; object-fit: contain;" />
+        <div class="container">
+            <div class="logo-grid" aria-label="Partner and sponsor logos">
+                <a class="partner-logo" href="https://apps.applink.com.bd/appstore-v4-consumer/app-details/APP_018634" target="_blank" rel="noopener noreferrer" aria-label="AppLink"><img src="/images/logos/applink.png" alt="AppLink" /></a>
+                <a class="partner-logo" href="https://aceitweb.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="ACE"><img src="/images/logos/ace.png" alt="ACE" /></a>
+                <a class="partner-logo" href="https://www.linkedin.com/posts/aspireleadersprogram-firstgen-youngleaders-ugcPost-7427765971060252673-nEBQ/" target="_blank" rel="noopener noreferrer" aria-label="Aspire Leaders Program"><img src="/images/logos/aspireins.jpg" alt="Aspire Leaders Program" /></a>
+                <a class="partner-logo" href="https://www.facebook.com/photo?fbid=1274687658019788" target="_blank" rel="noopener noreferrer" aria-label="Banglalink"><img src="/images/logos/banglalink.jpg" alt="Banglalink" /></a>
+                <a class="partner-logo" href="https://www.facebook.com/photo?fbid=1274687658019788" target="_blank" rel="noopener noreferrer" aria-label="Dhaka"><img src="/images/logos/dhaka.jpg" alt="Dhaka" /></a>
+                <div class="partner-logo"><img src="/images/logos/henid.png" alt="HENID" /></div>
+                <a class="partner-logo" href="https://en.prothomalo.com/corporate/e9tgkeq4vf" target="_blank" rel="noopener noreferrer" aria-label="Prothom Alo"><img src="/images/logos/prothom.png" alt="Prothom Alo" /></a>
+                <a class="partner-logo" href="https://www.tbsnews.net/economy/corporates/banglalink-appquest-hackathon-2025-crowns-iut-students-champions-1337321" target="_blank" rel="noopener noreferrer" aria-label="The Business Standard"><img src="/images/logos/tbh.png" alt="The Business Standard" /></a>
             </div>
+            <a class="applink-rating" href="https://apps.applink.com.bd/appstore-v4-consumer/app-details/APP_018634" target="_blank" rel="noopener noreferrer" aria-label="Rated 5 stars on the Applink appstore">
+                <span class="stars" aria-hidden="true">★★★★★</span>
+                <span>Rated 5 stars on Applink appstore</span>
+            </a>
         </div>
     </section>
 
